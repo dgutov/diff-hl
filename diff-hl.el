@@ -553,6 +553,7 @@ BUFFER defaults to the current buffer."
                                       (JJ . "@-")))
 
 (defun diff-hl-head-revision (backend)
+  ;; FIXME: Use `working-revision-symbol'.
   (or (assoc-default backend diff-hl-head-revision-alist)
       ;; It's usually cached already (e.g. for mode-line).
       ;; So this is basically an optimization for rare cases.
