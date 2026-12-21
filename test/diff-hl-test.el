@@ -240,7 +240,7 @@ Diff finished."
 (diff-hl-deftest diff-hl-resolved-revision-with-hg ()
   (diff-hl-test-in-source
     (setq-local diff-hl-reference-revision "test-rev")
-    (let ((vc-hg-program "chg"))
+    (let ((vc-hg-program "false"))
       (condition-case err
           (progn
             (diff-hl-resolved-revision 'Hg "test-rev")
@@ -249,7 +249,7 @@ Diff finished."
         ;; underlying command.
         (error
          (should (string-match-p
-                  "chg .*identify -r test-rev -i"
+                  "false .*identify -r test-rev -i"
                   (error-message-string err))))))))
 
 (provide 'diff-hl-test)
